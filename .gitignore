@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pdf
+*.tex
+*.latex
+*.aux
+*.log
+*.toc
+*.out
+.vscode/
+.DS_Store

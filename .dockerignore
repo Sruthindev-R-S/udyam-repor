@@ -1,0 +1,16 @@
+.git
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+*.pdf
+*.tex
+*.latex
+*.aux
+*.log
+*.toc
+*.out
+.vscode/
+.DS_Store
+README.md
+render.yaml

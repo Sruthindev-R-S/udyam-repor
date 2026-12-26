@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ofoe-dpr-editor
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: LATEX_TIMEOUT
+        value: "90"
