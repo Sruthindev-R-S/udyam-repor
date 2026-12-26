@@ -333,6 +333,49 @@
     border-radius: 5px;
   }
 
+  .sub-heading {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .extra-acc-list {
+    display: grid;
+    gap: 7px;
+  }
+
+  .extra-acc-row {
+    display: grid;
+    grid-template-columns: 1fr 94px auto;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .extra-acc-row input {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .extra-acc-row input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  }
+
   /* Preview Pane */
   .preview-pane {
     overflow-y: auto;
@@ -516,8 +559,14 @@
     white-space: nowrap;
   }
 
+  table.dpr-table tr.subtotal-row td {
+    border-top: 0.8pt solid #555555;
+    font-weight: 600;
+  }
+
   table.dpr-table tr.total-row td {
     border-top: 1.1pt solid #111111;
+    font-weight: 700;
   }
 
   /* TOC */
@@ -897,9 +946,9 @@
       </div>
     </details>
 
-    <!-- 3. Vehicle & Project Cost -->
+    <!-- 3. Vehicle Details -->
     <details class="section-card" open>
-      <summary>3. Vehicle Details &amp; Project Cost</summary>
+      <summary>3. Vehicle Details</summary>
       <div class="section-body">
         <div class="row-2">
           <div class="field">
@@ -931,15 +980,81 @@
             <input type="text" id="purchaseDateLong" data-key="purchaseDateLong">
           </div>
         </div>
+        <div class="field">
+          <label>Purchase Date (DD-MM-YYYY)</label>
+          <input type="text" id="purchaseDateShort" data-key="purchaseDateShort">
+        </div>
+      </div>
+    </details>
+
+    <!-- 4. Project Pricing, Vehicle Accessories & Means of Finance -->
+    <details class="section-card" open>
+      <summary>4. Project Pricing, Accessories &amp; Finance</summary>
+      <div class="section-body">
+        <div class="field">
+          <label>Base Vehicle Purchase Cost (Rs.)</label>
+          <input type="number" id="vehicleCost" data-key="vehicleCost" min="0" step="1">
+        </div>
+
+        <div class="sub-heading">
+          <span>Vehicle Accessories &amp; Statutory Charges (Rs.)</span>
+        </div>
+
         <div class="row-2">
           <div class="field">
-            <label>Purchase Date (DD-MM-YYYY)</label>
-            <input type="text" id="purchaseDateShort" data-key="purchaseDateShort">
+            <label>Mat / Floor Matting</label>
+            <input type="number" id="costMat" data-key="costMat" min="0" step="1">
           </div>
           <div class="field">
-            <label>Vehicle / Project Cost (Rs.)</label>
-            <input type="number" id="projectCost" data-key="projectCost" min="0" step="100">
+            <label>Spanners &amp; Tool Kit</label>
+            <input type="number" id="costSpanners" data-key="costSpanners" min="0" step="1">
           </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Fare Meter</label>
+            <input type="number" id="costFareMeter" data-key="costFareMeter" min="0" step="1">
+          </div>
+          <div class="field">
+            <label>Registration Charges</label>
+            <input type="number" id="costRegistration" data-key="costRegistration" min="0" step="1">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Vehicle Insurance</label>
+            <input type="number" id="costInsurance" data-key="costInsurance" min="0" step="1">
+          </div>
+          <div class="field">
+            <label>Road Tax</label>
+            <input type="number" id="costRoadTax" data-key="costRoadTax" min="0" step="1">
+          </div>
+        </div>
+
+        <div class="sub-heading">
+          <span>Other Accessories / Charges</span>
+          <button type="button" class="inline-btn" id="btnAddAccessory">+ Add Item</button>
+        </div>
+        <div class="extra-acc-list" id="extraAccessoriesList"></div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="includeZeroAccessories" data-key="includeZeroAccessories">
+          Show zero-amount items in report table
+        </label>
+
+        <div class="summary-box">
+          <span class="k">Base Vehicle Cost:</span><span class="v" id="sumVehicleBase">Rs. 2,91,717</span>
+          <span class="k">Accessories &amp; Statutory:</span><span class="v" id="sumAccessories">Rs. 0</span>
+          <span class="k">Total Project Cost:</span><span class="v highlight" id="sumProjectCost">Rs. 2,91,717</span>
+        </div>
+
+        <div class="sub-heading">
+          <span>Means of Finance (Rs.)</span>
+        </div>
+
+        <div class="field">
+          <label>Total Project Cost (Rs.)</label>
+          <input type="number" id="projectCost" data-key="projectCost" min="0" step="1">
         </div>
         <div class="row-2">
           <div class="field">
@@ -954,9 +1069,9 @@
       </div>
     </details>
 
-    <!-- 4. Bank Loan Details -->
+    <!-- 5. Bank Loan Details -->
     <details class="section-card" open>
-      <summary>4. Bank Loan Details</summary>
+      <summary>5. Bank Loan Details</summary>
       <div class="section-body">
         <div class="row-2">
           <div class="field">
@@ -1001,9 +1116,9 @@
       </div>
     </details>
 
-    <!-- 5. Declaration -->
+    <!-- 6. Declaration -->
     <details class="section-card" open>
-      <summary>5. Declaration Details</summary>
+      <summary>6. Declaration Details</summary>
       <div class="section-body">
         <div class="row-2">
           <div class="field">
@@ -1024,9 +1139,9 @@
       </div>
     </details>
 
-    <!-- 6. Report Metadata -->
+    <!-- 7. Report Metadata -->
     <details class="section-card">
-      <summary>6. Report Header &amp; Scheme Metadata</summary>
+      <summary>7. Report Header &amp; Scheme Metadata</summary>
       <div class="section-body">
         <div class="field">
           <label>Report Header Title</label>
@@ -1137,6 +1252,15 @@
     regNumber: "",
     purchaseDateLong: "04 July 2026",
     purchaseDateShort: "04-07-2026",
+    vehicleCost: 291717,
+    costMat: 0,
+    costSpanners: 0,
+    costFareMeter: 0,
+    costRegistration: 0,
+    costInsurance: 0,
+    costRoadTax: 0,
+    extraAccessories: [],
+    includeZeroAccessories: true,
     projectCost: 291717,
     bankLoan: 256000,
     promoterContribution: 35717,
@@ -1176,17 +1300,43 @@
     declarationDate: "[Enter Date]"
   };
 
+  const ACCESSORY_ITEMS = [
+    { key: "costMat", label: "Mat (Floor Matting)" },
+    { key: "costSpanners", label: "Spanners & Tool Kit" },
+    { key: "costFareMeter", label: "Fare Meter" },
+    { key: "costRegistration", label: "Registration Charges" },
+    { key: "costInsurance", label: "Vehicle Insurance" },
+    { key: "costRoadTax", label: "Road Tax" }
+  ];
+
+  const ACCESSORY_KEYS = new Set(ACCESSORY_ITEMS.map((item) => item.key));
+
   let state = loadState();
   let serverOnline = false;
+
+  function getDefaultState() {
+    return Object.assign({}, DEFAULTS, { extraAccessories: [] });
+  }
 
   function loadState() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return Object.assign({}, DEFAULTS, JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        const merged = Object.assign(getDefaultState(), parsed);
+        if (parsed.vehicleCost === undefined && parsed.projectCost !== undefined) {
+          merged.vehicleCost = num(parsed.projectCost, DEFAULTS.vehicleCost);
+        }
+        merged.extraAccessories = Array.isArray(parsed.extraAccessories)
+          ? parsed.extraAccessories.map((item) => ({
+              name: String((item && item.name) || ""),
+              amount: num(item && item.amount)
+            }))
+          : [];
+        return merged;
       }
     } catch (_) {}
-    return Object.assign({}, DEFAULTS);
+    return getDefaultState();
   }
 
   function saveState() {
@@ -1256,10 +1406,98 @@
     return num(state.monthlyRevenue) - num(state.totalExpenses);
   }
 
+  function getExtraAccessories() {
+    return Array.isArray(state.extraAccessories) ? state.extraAccessories : [];
+  }
+
+  function computedAccessoriesTotal() {
+    const fixedSum = ACCESSORY_ITEMS.reduce((acc, item) => acc + num(state[item.key]), 0);
+    const extraSum = getExtraAccessories().reduce((acc, item) => acc + num(item && item.amount), 0);
+    return fixedSum + extraSum;
+  }
+
+  function getAccessoryRowsForReport() {
+    const includeZero = state.includeZeroAccessories !== false;
+    const rows = [];
+    ACCESSORY_ITEMS.forEach((item) => {
+      const amount = num(state[item.key]);
+      if (includeZero || amount > 0) {
+        rows.push({ label: item.label, amount });
+      }
+    });
+    getExtraAccessories().forEach((item) => {
+      const label = String((item && item.name) || "").trim();
+      const amount = num(item && item.amount);
+      if ((label || amount > 0) && (includeZero || amount > 0)) {
+        rows.push({ label: label || "Other Accessory", amount });
+      }
+    });
+    return rows;
+  }
+
+  function recalcProjectPricing() {
+    if (!document.getElementById("autoSyncFinance").checked) return;
+    state.projectCost = num(state.vehicleCost) + computedAccessoriesTotal();
+    state.promoterContribution = num(state.projectCost) - num(state.bankLoan);
+  }
+
+  function renderExtraAccessories() {
+    const list = document.getElementById("extraAccessoriesList");
+    const items = getExtraAccessories();
+    list.innerHTML = "";
+    items.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "extra-acc-row";
+
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.placeholder = "Accessory / Charge (e.g. Seat Cover)";
+      nameInput.value = item.name || "";
+      nameInput.addEventListener("input", () => {
+        state.extraAccessories[idx].name = nameInput.value;
+        saveState();
+        renderPreview();
+      });
+
+      const amtInput = document.createElement("input");
+      amtInput.type = "number";
+      amtInput.min = "0";
+      amtInput.step = "1";
+      amtInput.placeholder = "Rs.";
+      amtInput.value = item.amount ?? 0;
+      amtInput.addEventListener("input", () => {
+        state.extraAccessories[idx].amount = amtInput.value === "" ? 0 : Number(amtInput.value);
+        recalcProjectPricing();
+        saveState();
+        syncFormInputs();
+        renderPreview();
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "inline-btn danger";
+      delBtn.title = "Remove item";
+      delBtn.textContent = "×";
+      delBtn.addEventListener("click", () => {
+        state.extraAccessories.splice(idx, 1);
+        recalcProjectPricing();
+        saveState();
+        renderExtraAccessories();
+        syncFormInputs();
+        renderPreview();
+      });
+
+      row.append(nameInput, amtInput, delBtn);
+      list.appendChild(row);
+    });
+  }
+
   function syncFormInputs() {
     document.querySelectorAll("[data-key]").forEach((el) => {
       const k = el.getAttribute("data-key");
-      if (state[k] !== undefined && document.activeElement !== el) {
+      if (el.type === "checkbox") {
+        el.checked = Boolean(state[k]);
+      } else if (state[k] !== undefined && document.activeElement !== el) {
         el.value = state[k];
       }
       if (PLACEHOLDER_META[k]) {
@@ -1292,14 +1530,19 @@
     document.getElementById("sumMonthlyRev").textContent = `Rs. ${fmtIN(state.monthlyRevenue)}`;
     document.getElementById("sumMonthlyExp").textContent = `Rs. ${fmtIN(state.totalExpenses)}`;
     document.getElementById("sumSurplus").textContent = `Rs. ${fmtIN(computedSurplus())}`;
+
+    document.getElementById("sumVehicleBase").textContent = `Rs. ${fmtIN(state.vehicleCost)}`;
+    document.getElementById("sumAccessories").textContent = `Rs. ${fmtIN(computedAccessoriesTotal())}`;
+    document.getElementById("sumProjectCost").textContent = `Rs. ${fmtIN(state.projectCost)}`;
   }
 
   function handleFieldChange(key, value) {
     const numericKeys = new Set([
       "experienceYears", "monthlyRevenue", "dailyIncome", "daysPerMonth",
       "daysPerYear", "annualRevenue", "expenseDiesel", "expenseMaintenance",
-      "expenseInsurance", "totalExpenses", "projectCost", "bankLoan",
-      "promoterContribution"
+      "expenseInsurance", "totalExpenses", "vehicleCost", "costMat",
+      "costSpanners", "costFareMeter", "costRegistration", "costInsurance",
+      "costRoadTax", "projectCost", "bankLoan", "promoterContribution"
     ]);
 
     state[key] = numericKeys.has(key) ? (value === "" ? 0 : Number(value)) : value;
@@ -1317,6 +1560,8 @@
         state.annualRevenue = Math.round(num(state.monthlyRevenue) * 12);
       } else if (key === "expenseDiesel" || key === "expenseMaintenance" || key === "expenseInsurance") {
         state.totalExpenses = num(state.expenseDiesel) + num(state.expenseMaintenance) + num(state.expenseInsurance);
+      } else if (key === "vehicleCost" || ACCESSORY_KEYS.has(key)) {
+        recalcProjectPricing();
       } else if (key === "projectCost" || key === "bankLoan") {
         state.promoterContribution = num(state.projectCost) - num(state.bankLoan);
       }
@@ -1361,6 +1606,18 @@
     const vehicleLower = escapeHtml(state.fuelType).toLowerCase();
     const isFuelDiesel = vehicleLower === "diesel";
     const vehicleDesc = `${vehicleLower}-powered ${escapeHtml(state.vehicleShort)} auto-rickshaw`;
+    const accessoriesTotal = computedAccessoriesTotal();
+    const accessoryRows = getAccessoryRowsForReport();
+    const totalMeans = num(state.bankLoan) + num(state.promoterContribution);
+    const execInvestmentHtml = accessoriesTotal > 0
+      ? `The vehicle was purchased on ${escapeHtml(state.purchaseDateLong)} at a base vehicle cost of Rs. ${fmtIN(state.vehicleCost)}, with accessories and statutory charges of Rs. ${fmtIN(accessoriesTotal)}, bringing the total project cost to Rs. ${fmtIN(state.projectCost)}.`
+      : `The vehicle was purchased on ${escapeHtml(state.purchaseDateLong)} for Rs. ${fmtIN(state.projectCost)}.`;
+    const conclusionInvestmentHtml = accessoriesTotal > 0
+      ? `The project involves a total capital investment of Rs. ${fmtIN(state.projectCost)} (Rs. ${fmtIN(state.vehicleCost)} vehicle cost and Rs. ${fmtIN(accessoriesTotal)} for accessories and statutory charges), financed through a reported bank loan of Rs. ${fmtIN(state.bankLoan)} and promoter contribution of Rs. ${fmtIN(state.promoterContribution)}.`
+      : `The project involves a vehicle investment of Rs. ${fmtIN(state.projectCost)}, financed through a reported bank loan of Rs. ${fmtIN(state.bankLoan)} and promoter contribution of Rs. ${fmtIN(state.promoterContribution)}.`;
+    const accessoryRowsHtml = accessoryRows
+      .map((row) => `<tr><td>${escapeHtml(row.label)}</td><td class="num">${fmtIN(row.amount)}</td></tr>`)
+      .join("\n          ");
 
     function pageHeader() {
       return `<div class="page-header"><span>${headerLeft}</span><span>${location}</span></div>`;
@@ -1409,6 +1666,8 @@
           <div class="toc-section"><span>3.1 &nbsp; Project Objectives</span><span class="toc-dots"></span><span>3</span></div>
           <div class="toc-chapter"><span>4 &nbsp; Vehicle Details</span><span>4</span></div>
           <div class="toc-chapter"><span>5 &nbsp; Project Cost and Means of Finance</span><span>5</span></div>
+          <div class="toc-section"><span>5.1 &nbsp; Project Cost Breakdown</span><span class="toc-dots"></span><span>5</span></div>
+          <div class="toc-section"><span>5.2 &nbsp; Means of Finance</span><span class="toc-dots"></span><span>5</span></div>
           <div class="toc-chapter"><span>6 &nbsp; Business Operations</span><span>6</span></div>
           <div class="toc-chapter"><span>7 &nbsp; Revenue and Financial Projections</span><span>7</span></div>
           <div class="toc-section"><span>7.1 &nbsp; Estimated Revenue</span><span class="toc-dots"></span><span>7</span></div>
@@ -1428,7 +1687,7 @@
       <article class="a4-page">
         <h2 class="chapter-title"><span>1</span><span>Executive Summary</span></h2>
         <p>The proposed enterprise is an individual-operated passenger transportation service using a ${vehicleDesc} in ${escapeHtml(state.district)} District, ${escapeHtml(state.state)}.</p>
-        <p>The vehicle was purchased on ${escapeHtml(state.purchaseDateLong)} for Rs. ${fmtIN(state.projectCost)}. A bank loan of Rs. ${fmtIN(state.bankLoan)} was obtained from ${escapeHtml(state.bankName)}, ${escapeHtml(state.bankBranch)} Branch.</p>
+        <p>${execInvestmentHtml} A bank loan of Rs. ${fmtIN(state.bankLoan)} was obtained from ${escapeHtml(state.bankName)}, ${escapeHtml(state.bankBranch)} Branch.</p>
         <p>The applicant has ${escapeHtml(state.experienceYears)} years of driving experience and has reported an average daily business income of Rs. ${fmtIN(state.dailyIncome)} (Rs. ${fmtIN(state.monthlyRevenue)} per month).</p>
         <p>${escapeHtml(notes.execPara)}</p>
         <p>The project aims to establish sustainable self-employment through local passenger transportation.</p>
@@ -1441,6 +1700,7 @@
           <tr><td>Vehicle</td><td>${escapeHtml(state.vehicleShort)}</td></tr>
           <tr><td>Fuel</td><td>${escapeHtml(state.fuelType)}</td></tr>
           <tr><td>Driving Experience</td><td>${escapeHtml(state.experienceYears)} Years</td></tr>
+          ${accessoriesTotal > 0 ? `<tr><td>Vehicle Base Cost</td><td>Rs. ${fmtIN(state.vehicleCost)}</td></tr><tr><td>Accessories &amp; Statutory</td><td>Rs. ${fmtIN(accessoriesTotal)}</td></tr>` : ""}
           <tr><td>Project Cost</td><td>Rs. ${fmtIN(state.projectCost)}</td></tr>
           <tr><td>Bank Loan</td><td>Rs. ${fmtIN(state.bankLoan)}</td></tr>
           <tr><td>Promoter Contribution</td><td>Rs. ${fmtIN(state.promoterContribution)}</td></tr>
@@ -1499,7 +1759,8 @@
           <tr><td>Model</td><td>${escapeHtml(state.vehicleModel)}</td></tr>
           <tr><td>Fuel Type</td><td>${escapeHtml(state.fuelType)}</td></tr>
           <tr><td>Purchase Date</td><td>${escapeHtml(state.purchaseDateShort)}</td></tr>
-          <tr><td>Purchase Cost</td><td>Rs. ${fmtIN(state.projectCost)}</td></tr>
+          <tr><td>Vehicle Purchase Cost</td><td>Rs. ${fmtIN(state.vehicleCost)}</td></tr>
+          ${accessoriesTotal > 0 ? `<tr><td>Total Project Cost (incl. Accessories &amp; Tax)</td><td>Rs. ${fmtIN(state.projectCost)}</td></tr>` : ""}
           <tr><td>Registration Number</td><td>${valOrPhHtml("regNumber", "[Enter Registration Number]")}</td></tr>
         </table>
         <p>The vehicle will be used for commercial passenger transportation, subject to applicable permits and statutory requirements.</p>
@@ -1509,15 +1770,25 @@
       <!-- CHAPTER 5 -->
       <article class="a4-page">
         <h2 class="chapter-title"><span>5</span><span>Project Cost and Means of Finance</span></h2>
-        <table class="dpr-table" style="width: 11.5cm;">
-          <tr><th style="width: 7.4cm;">Particulars</th><th class="num">Amount (Rs.)</th></tr>
-          <tr><td>Vehicle Purchase Cost</td><td class="num">${fmtIN(state.projectCost)}</td></tr>
-          <tr><td>Bank Loan</td><td class="num">${fmtIN(state.bankLoan)}</td></tr>
-          <tr><td>Promoter Contribution</td><td class="num">${fmtIN(state.promoterContribution)}</td></tr>
+
+        <h3 class="section-title"><span>5.1</span><span>Project Cost Breakdown</span></h3>
+        <table class="dpr-table" style="width: 12.2cm;">
+          <tr><th style="width: 7.8cm;">Particulars</th><th class="num">Amount (Rs.)</th></tr>
+          <tr><td>Vehicle Base Purchase Cost</td><td class="num">${fmtIN(state.vehicleCost)}</td></tr>
+          ${accessoryRowsHtml}
+          ${accessoryRows.length > 0 ? `<tr class="subtotal-row"><td>Total Accessories &amp; Statutory Charges</td><td class="num">${fmtIN(accessoriesTotal)}</td></tr>` : ""}
           <tr class="total-row"><td>Total Project Cost</td><td class="num">${fmtIN(state.projectCost)}</td></tr>
         </table>
-        <p>The promoter contribution is calculated as the difference between the vehicle purchase cost and the reported bank loan.</p>
-        <p>It should be verified using actual payment receipts.</p>
+
+        <h3 class="section-title"><span>5.2</span><span>Means of Finance</span></h3>
+        <table class="dpr-table" style="width: 12.2cm;">
+          <tr><th style="width: 7.8cm;">Particulars</th><th class="num">Amount (Rs.)</th></tr>
+          <tr><td>Bank Loan</td><td class="num">${fmtIN(state.bankLoan)}</td></tr>
+          <tr><td>Promoter Contribution</td><td class="num">${fmtIN(state.promoterContribution)}</td></tr>
+          <tr class="total-row"><td>Total Means of Finance</td><td class="num">${fmtIN(totalMeans)}</td></tr>
+        </table>
+        <p>The promoter contribution is calculated as the difference between the total project cost (including accessories and statutory charges) and the reported bank loan.</p>
+        <p>All vehicle, accessory, registration, insurance, and tax figures should be verified using actual invoices and payment receipts.</p>
         ${pageFooter("5")}
       </article>
 
@@ -1634,7 +1905,7 @@
       <article class="a4-page">
         <h2 class="chapter-title"><span>11</span><span>Conclusion</span></h2>
         <p>The proposed enterprise represents an individual self-employment activity in passenger transportation.</p>
-        <p>The project involves a vehicle investment of Rs. ${fmtIN(state.projectCost)}, financed through a reported bank loan of Rs. ${fmtIN(state.bankLoan)} and promoter contribution of Rs. ${fmtIN(state.promoterContribution)}.</p>
+        <p>${conclusionInvestmentHtml}</p>
         <p>The applicant has ${escapeHtml(state.experienceYears)} years of driving experience and intends to operate the vehicle personally.</p>
         <p>The project is submitted for consideration under the One Family One Enterprise scheme, subject to verification of all eligibility conditions and supporting documents by the competent authorities.</p>
         ${pageFooter("12")}
@@ -1685,6 +1956,18 @@
     const notes = getIncomeNoteTexts();
     const fuelLower = String(state.fuelType || "Diesel").toLowerCase();
     const fuelLabel = fuelLower === "diesel" ? "Diesel" : escapeTex(state.fuelType);
+    const accessoriesTotal = computedAccessoriesTotal();
+    const accessoryRows = getAccessoryRowsForReport();
+    const totalMeans = num(state.bankLoan) + num(state.promoterContribution);
+    const execInvestmentTex = accessoriesTotal > 0
+      ? `The vehicle was purchased on ${escapeTex(state.purchaseDateLong)} at a base vehicle cost of\nRs. ${fmtIN(state.vehicleCost)}, with accessories and statutory charges of Rs. ${fmtIN(accessoriesTotal)}, bringing the total project cost to Rs. ${fmtIN(state.projectCost)}.`
+      : `The vehicle was purchased on ${escapeTex(state.purchaseDateLong)} for\nRs. ${fmtIN(state.projectCost)}.`;
+    const conclusionInvestmentTex = accessoriesTotal > 0
+      ? `The project involves a total capital investment of\nRs. ${fmtIN(state.projectCost)} (Rs. ${fmtIN(state.vehicleCost)} vehicle cost and Rs. ${fmtIN(accessoriesTotal)} for accessories and statutory charges), financed through a reported bank loan\nof Rs. ${fmtIN(state.bankLoan)} and promoter contribution of\nRs. ${fmtIN(state.promoterContribution)}.`
+      : `The project involves a vehicle investment of\nRs. ${fmtIN(state.projectCost)}, financed through a reported bank loan\nof Rs. ${fmtIN(state.bankLoan)} and promoter contribution of\nRs. ${fmtIN(state.promoterContribution)}.`;
+    const accessoryRowsTex = accessoryRows
+      .map((row) => `${escapeTex(row.label)} & ${fmtIN(row.amount)} \\\\`)
+      .join("\n");
 
     return `\\documentclass[12pt,a4paper]{report}
 
@@ -1805,8 +2088,7 @@ The proposed enterprise is an individual-operated
 passenger transportation service using a ${escapeTex(fuelLower)}-powered
 ${escapeTex(state.vehicleShort)} auto-rickshaw in ${escapeTex(state.district)} District, ${escapeTex(state.state)}.
 
-The vehicle was purchased on ${escapeTex(state.purchaseDateLong)} for
-Rs. ${fmtIN(state.projectCost)}. A bank loan of Rs. ${fmtIN(state.bankLoan)} was obtained
+${execInvestmentTex} A bank loan of Rs. ${fmtIN(state.bankLoan)} was obtained
 from ${escapeTex(state.bankName)}, ${escapeTex(state.bankBranch)} Branch.
 
 The applicant has ${escapeTex(state.experienceYears)} years of driving experience and
@@ -1829,7 +2111,7 @@ Location & ${location} \\\\
 Vehicle & ${escapeTex(state.vehicleShort)} \\\\
 Fuel & ${escapeTex(state.fuelType)} \\\\
 Driving Experience & ${escapeTex(state.experienceYears)} Years \\\\
-Project Cost & Rs. ${fmtIN(state.projectCost)} \\\\
+${accessoriesTotal > 0 ? `Vehicle Base Cost & Rs. ${fmtIN(state.vehicleCost)} \\\\\nAccessories \\& Statutory & Rs. ${fmtIN(accessoriesTotal)} \\\\\n` : ""}Project Cost & Rs. ${fmtIN(state.projectCost)} \\\\
 Bank Loan & Rs. ${fmtIN(state.bankLoan)} \\\\
 Promoter Contribution & Rs. ${fmtIN(state.promoterContribution)} \\\\
 Daily Gross Income & ${escapeTex(notes.glanceTag)} \\\\
@@ -1899,8 +2181,8 @@ Manufacturer & ${escapeTex(state.vehicleMake)} \\\\
 Model & ${escapeTex(state.vehicleModel)} \\\\
 Fuel Type & ${escapeTex(state.fuelType)} \\\\
 Purchase Date & ${escapeTex(state.purchaseDateShort)} \\\\
-Purchase Cost & Rs. ${fmtIN(state.projectCost)} \\\\
-Registration Number & ${valOrPhTex("regNumber", "[Enter Registration Number]")} \\\\
+Vehicle Purchase Cost & Rs. ${fmtIN(state.vehicleCost)} \\\\
+${accessoriesTotal > 0 ? `Total Project Cost (incl. Accessories \\& Tax) & Rs. ${fmtIN(state.projectCost)} \\\\\n` : ""}Registration Number & ${valOrPhTex("regNumber", "[Enter Registration Number]")} \\\\
 \\hline
 \\end{tabular}
 
@@ -1912,23 +2194,37 @@ statutory requirements.
 
 \\chapter{Project Cost and Means of Finance}
 
-\\begin{tabular}{|p{7cm}|r|}
+\\section{Project Cost Breakdown}
+
+\\begin{tabular}{|p{7.5cm}|r|}
 \\hline
 Particulars & Amount (Rs.) \\\\
 \\hline
-Vehicle Purchase Cost & ${fmtIN(state.projectCost)} \\\\
+Vehicle Base Purchase Cost & ${fmtIN(state.vehicleCost)} \\\\
+${accessoryRowsTex ? `${accessoryRowsTex}\n` : ""}${accessoryRows.length > 0 ? `\\hline\n\\textbf{Total Accessories \\& Statutory Charges} & \\textbf{${fmtIN(accessoriesTotal)}} \\\\\n` : ""}\\hline
+\\textbf{Total Project Cost} & \\textbf{${fmtIN(state.projectCost)}} \\\\
+\\hline
+\\end{tabular}
+
+\\section{Means of Finance}
+
+\\begin{tabular}{|p{7.5cm}|r|}
+\\hline
+Particulars & Amount (Rs.) \\\\
+\\hline
 Bank Loan & ${fmtIN(state.bankLoan)} \\\\
 Promoter Contribution & ${fmtIN(state.promoterContribution)} \\\\
 \\hline
-Total Project Cost & ${fmtIN(state.projectCost)} \\\\
+\\textbf{Total Means of Finance} & \\textbf{${fmtIN(totalMeans)}} \\\\
 \\hline
 \\end{tabular}
 
 The promoter contribution is calculated as the
-difference between the vehicle purchase cost and
-the reported bank loan.
+difference between the total project cost (including
+accessories and statutory charges) and the reported bank loan.
 
-It should be verified using actual payment receipts.
+All vehicle, accessory, registration, insurance, and tax figures
+should be verified using actual invoices and payment receipts.
 
 % ---------------- CHAPTER 6 ----------------
 
@@ -2078,10 +2374,7 @@ bank documents must be submitted.
 The proposed enterprise represents an individual
 self-employment activity in passenger transportation.
 
-The project involves a vehicle investment of
-Rs. ${fmtIN(state.projectCost)}, financed through a reported bank loan
-of Rs. ${fmtIN(state.bankLoan)} and promoter contribution of
-Rs. ${fmtIN(state.promoterContribution)}.
+${conclusionInvestmentTex}
 
 The applicant has ${escapeTex(state.experienceYears)} years of driving experience
 and intends to operate the vehicle personally.
@@ -2236,9 +2529,20 @@ Name: ${valOrPhTex("promoterName", "[Applicant Full Name]")}
 
   // Event wiring
   document.querySelectorAll("[data-key]").forEach((el) => {
-    el.addEventListener("input", () => {
-      handleFieldChange(el.getAttribute("data-key"), el.value);
+    const evt = el.type === "checkbox" ? "change" : "input";
+    el.addEventListener(evt, () => {
+      const val = el.type === "checkbox" ? el.checked : el.value;
+      handleFieldChange(el.getAttribute("data-key"), val);
     });
+  });
+
+  document.getElementById("btnAddAccessory").addEventListener("click", () => {
+    if (!Array.isArray(state.extraAccessories)) state.extraAccessories = [];
+    state.extraAccessories.push({ name: "", amount: 0 });
+    saveState();
+    renderExtraAccessories();
+    const inputs = document.querySelectorAll("#extraAccessoriesList input[type='text']");
+    if (inputs.length) inputs[inputs.length - 1].focus();
   });
 
   document.getElementById("docPreview").addEventListener("click", (e) => {
@@ -2295,8 +2599,9 @@ Name: ${valOrPhTex("promoterName", "[Applicant Full Name]")}
   document.getElementById("btnCompileLatex").addEventListener("click", compileLatexPdf);
 
   document.getElementById("btnReset").addEventListener("click", () => {
-    state = Object.assign({}, DEFAULTS);
+    state = getDefaultState();
     saveState();
+    renderExtraAccessories();
     syncFormInputs();
     renderPreview();
     showToast("Reset all fields to original report defaults.");
@@ -2314,6 +2619,7 @@ Name: ${valOrPhTex("promoterName", "[Applicant Full Name]")}
     printToPdf();
   });
 
+  renderExtraAccessories();
   syncFormInputs();
   renderPreview();
   checkServer();
